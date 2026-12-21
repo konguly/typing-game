@@ -1,5 +1,5 @@
 // 英打驅怪屋 service worker：HTML/JS/CSS/JSON 先抓網路，圖片先用快取
-var CACHE='tg-v2';
+var CACHE='tg-v3';
 self.addEventListener('install',function(e){self.skipWaiting();});
 self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim());});
 self.addEventListener('fetch',function(e){

@@ -283,7 +283,7 @@ function spawn(isBoss){
     m.word=makeWord(G.L,G.spawned,G.total);
   }
   G.recent.push(m.word); if(G.recent.length>10) G.recent.shift();
-  m.dur=(2.6+1.05*m.word.length)*G.speedMul*G.levelMul*(isBoss?1.5:1);
+  m.dur=(3.4+1.1*m.word.length)*G.speedMul*G.levelMul*(isBoss?1.5:1);
   var el=document.createElement('div'); el.className='mon'+(isBoss?' boss':'');
   el.innerHTML='<div class="body">'+(isBoss?BOSS_SVG:MON_SVG[m.kind])+'</div><div class="lbl"></div>';
   monsEl.appendChild(el);
@@ -398,7 +398,7 @@ function wordDone(m){
   G.score+=bonus;
   if(m.boss&&m.words.length){
     m.word=m.words.shift(); m.typed=0; m.p=Math.max(0,m.p-0.3);
-    m.dur=(2.6+1.05*m.word.length)*G.speedMul*G.levelMul*1.5;
+    m.dur=(3.4+1.1*m.word.length)*G.speedMul*G.levelMul*1.5;
     renderLabel(m); SFX.kill(); showPop(m.x,m.y-m.sz,'+'+bonus);
     return;
   }
