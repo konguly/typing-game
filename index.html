@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>英打驅怪屋</title>
+<meta name="claude:search" content="英打練習打怪遊戲：怪物沿著鬼屋走廊一隻隻走近，打出牠頭上的英文字就能趕走。從最常用的字母 E T A O I N 開始，每關加一個新字母，共 20 關，附鍵盤指法提示、準確率與 WPM。深青綠與暖橘色的溫和鬼屋風格，類似打字打殭屍的遊戲。">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#16323a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="英打驅怪屋">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="oldBrowser" class="hidden">您的瀏覽器版本太舊，請更新 iOS 或改用其他瀏覽器</div>
+
+<!-- 選關畫面 -->
+<section id="menu" class="screen">
+  <header class="top">
+    <h1>👻 英打驅怪屋</h1>
+    <div class="topBtns">
+      <button id="btnMute" class="small" type="button" aria-label="聲音">🔊</button>
+    </div>
+  </header>
+  <div class="menuBody">
+    <p class="lead">怪物一隻隻走過來，打出牠頭上的英文字就能把牠趕走。<br>從最常用的字母開始，每一關加一個新字母。</p>
+    <div class="speedRow">速度：
+      <button class="speed" data-speed="slow" type="button">慢</button>
+      <button class="speed" data-speed="normal" type="button">普通</button>
+      <button class="speed" data-speed="fast" type="button">快</button>
+    </div>
+    <div id="levelGrid" class="levelGrid"></div>
+    <p class="note">手指要放在基本位置：左手 A S D F，右手 J K L ;（食指放在有凸點的 F 和 J）。<br>用實體鍵盤練最有效；手機也能玩，會用螢幕鍵盤。</p>
+  </div>
+</section>
+
+<!-- 關卡說明 -->
+<section id="intro" class="screen hidden">
+  <header class="top">
+    <button id="introBack" class="small" type="button">‹ 選關</button>
+    <h2 id="introTitle">第 1 關</h2>
+    <span></span>
+  </header>
+  <div class="introBody">
+    <div id="introNew" class="introNew"></div>
+    <div id="introText" class="introText"></div>
+    <div id="introKbd" class="kbd big"></div>
+    <button id="btnStart" class="primary" type="button">開始！</button>
+    <p class="note">打錯字或怪物走到面前會扣血，5 顆心用完就要重來。按 Esc 可以暫停。</p>
+  </div>
+</section>
+
+<!-- 遊戲畫面 -->
+<section id="play" class="screen hidden">
+  <input id="kbdInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="打字">
+  <div id="stage" class="stage">
+    <div class="hall"><div class="floor"></div><div class="farDoor"></div><div class="lamp l1"></div><div class="lamp l2"></div><div class="win"></div></div>
+    <div id="mons"></div>
+    <div class="hud">
+      <div id="hearts" class="hearts"></div>
+      <div class="hudMid"><div class="bar"><div id="barFill"></div></div><div id="hudLevel" class="hudLevel"></div></div>
+      <div class="hudRight"><div id="score">0</div><button id="btnPause" class="small" type="button" aria-label="暫停">⏸</button></div>
+    </div>
+    <div id="hint" class="hint"></div>
+    <div id="combo" class="combo"></div>
+    <div id="countdown" class="countdown hidden"></div>
+    <div id="tapToType" class="tapToType hidden">點這裡打開鍵盤</div>
+    <div id="pauseBox" class="overlay hidden">
+      <div class="box">
+        <h2>暫停</h2>
+        <button id="btnResume" class="primary" type="button">繼續</button>
+        <button id="btnQuit" type="button">回選關</button>
+      </div>
+    </div>
+  </div>
+  <div id="playKbd" class="kbd"></div>
+</section>
+
+<!-- 結果 -->
+<section id="result" class="screen hidden">
+  <div class="resultBody">
+    <h2 id="resTitle">過關！</h2>
+    <div id="resStars" class="stars"></div>
+    <div class="resGrid">
+      <div><b id="resScore">0</b><span>分數</span></div>
+      <div><b id="resAcc">0%</b><span>準確率</span></div>
+      <div><b id="resWpm">0</b><span>每分鐘字數 WPM</span></div>
+    </div>
+    <div id="resMiss" class="resMiss"></div>
+    <div class="resBtns">
+      <button id="btnNext" class="primary" type="button">下一關</button>
+      <button id="btnRetry" type="button">再玩一次</button>
+      <button id="btnMenu" type="button">選關</button>
+    </div>
+  </div>
+</section>
+
+<script>
+setTimeout(function(){ if(!window.APP_READY){ document.getElementById('oldBrowser').className=''; } }, 8000);
+</script>
+<script src="words.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body>
+</html>
