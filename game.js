@@ -232,12 +232,15 @@ function countdown(k){
   if(k>1){setTimeout(function(){if(G&&!G.over)countdown(k-1);},700);}
   else setTimeout(function(){cd.classList.add('hidden');if(!G||G.over)return;G.running=true;lastT=0;requestAnimationFrame(loop);},700);
 }
+function useInput(){try{return isTouch&&!(window.matchMedia&&window.matchMedia('(any-pointer:fine)').matches);}catch(e){return isTouch;}}
 function focusInput(){
+  // 電腦不把焦點放在文字欄位，避免中文輸入法（注音）把字母吃掉
+  if(!useInput()){try{input.blur();}catch(e){} checkFocusHint(); return;}
   try{input.value='';input.focus({preventScroll:true});}catch(e){try{input.focus();}catch(e2){}}
   checkFocusHint();
 }
 function checkFocusHint(){
-  var need=isTouch&&document.activeElement!==input&&G&&!G.over;
+  var need=useInput()&&document.activeElement!==input&&G&&!G.over;
   $('tapToType').classList.toggle('hidden',!need);
 }
 stage.addEventListener('click',function(e){
@@ -427,17 +430,32 @@ document.addEventListener('keydown',function(e){
   }
   if(e.key==='Escape'){ e.preventDefault(); togglePause(); return; }
   if(e.ctrlKey||e.metaKey||e.altKey) return;
-  if(e.key&&e.key.length===1){
+  var k=e.key;
+  var ime=e.isComposing||e.keyCode===229||k==='Process';
+  if(ime&&e.code&&/^Key[A-Z]$/.test(e.code)){
+    // 中文輸入法開著時 key 會變成 Process，改看實體按鍵位置
+    k=e.code.slice(3).toLowerCase();
+    imeNotice();
+  }else if(ime) return;
+  if(k&&k.length===1){
     e.preventDefault();
     if(e.repeat) return;
     unlockAudio();
-    if(G.paused&&e.key===' '){togglePause();return;}
-    handleChar(e.key);
+    if(G.paused&&k===' '){togglePause();return;}
+    if(ime) skipInputUntil=Date.now()+150;
+    handleChar(k);
   }
 });
+var skipInputUntil=0, imeShown=0;
+function imeNotice(){
+  var now=Date.now(); if(now-imeShown<8000) return; imeShown=now;
+  if(G) showPop(SW/2,SH*0.45,'中文輸入法開著，建議切換成英文');
+}
 // 手機螢幕鍵盤（Android 的 keydown 常拿不到字母）
 input.addEventListener('input',function(){
   var v=input.value; input.value='';
+  if(Date.now()<skipInputUntil) return;
+  if(/[\u3100-\u312f\u4e00-\u9fff]/.test(v)) imeNotice();
   for(var i=0;i<v.length;i++) handleChar(v[i]);
 });
 
